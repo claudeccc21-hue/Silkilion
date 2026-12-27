@@ -80,7 +80,7 @@ $("s").onclick=go;$("a").onkeydown=e=>{if(e.key=="Enter")$("s").click()};$("k").
 timer=setInterval(()=>{$("t").textContent=--left;if(!left)end(0,"Out of time")},1000);$("a").focus()};next()}
 function result(s,title){screen(`<h1>${s.total} m</h1><p>${title}</p><ol>${s.log.map(x=>`<li>${x.line}</li>`).join("")}</ol><button class="go" id="h">Back to menu</button>${answers(s.log)}`);$("h").onclick=()=>home()}
 async function duel(code,host){screen("<p>Opening the room…</p>");await ready;
-if(!db)return home("Duels need you to be signed in on the published page.");
+if(!db){screen(`<p>${host?"Send this code to your rival, then start:":"Room"}</p><h1>${code}</h1><p class="dim">You both get the same seven questions. Compare scores at the end.</p><button class="go" id="g">Start duel</button><button id="h">Back</button>`);$("g").onclick=()=>play(pick(code),s=>result(s,"Duel "+code+". Send your rival this score!"));$("h").onclick=()=>home();return}
 try{const room=db.doc("rooms/"+code),snap=await room.get();if(host)await room.set({at:Date.now()});else if(!snap.exists)return home("No room with that code.");
 const players=db.collection("rooms/"+code+"/players"),mine=db.doc("rooms/"+code+"/players/"+me);
 const there=(await players.get()).docs;if(there.length>=2)return home("That room is full.");
